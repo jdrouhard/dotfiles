@@ -13,10 +13,10 @@ function M.track_request(request_event)
   local request_id = request_event.data.request_id
   local request = request_event.data.request
 
-  if request.type == 'pending' and
-      not request.method:match('semanticTokens') and
-      not request.method:match('documentSymbol') then
-    requests[bufnr][client_id][request_id] = request
+  if request.type == 'pending' then
+    if not request.method:match('semanticTokens') and not request.method:match('documentSymbol') then
+      requests[bufnr][client_id][request_id] = request
+    end
   elseif vim.tbl_get(requests, bufnr, client_id, request_id) then
     requests[bufnr][client_id][request_id] = nil
     if vim.tbl_isempty(requests[bufnr][client_id]) then

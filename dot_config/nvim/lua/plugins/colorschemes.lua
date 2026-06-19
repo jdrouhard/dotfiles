@@ -99,7 +99,7 @@ return {
     opts = {
       on_highlights = function(hl, _)
         hl.SnacksPickerCursorLine.fg = 'none'
-        hl['@lsp.type.variable'].fg = 'none'
+        hl['@lsp.type.variable'] = nil
       end,
     },
   },
