@@ -98,8 +98,14 @@ return {
     'vague-theme/vague.nvim',
     opts = {
       on_highlights = function(hl, _)
-        hl.SnacksPickerCursorLine.fg = 'none'
-        hl['@lsp.type.variable'] = nil
+        hl.SnacksPickerCursorLine.fg = nil
+        hl['@variable'] = {}
+        hl['@lsp.type.variable'] = {}
+        hl['@function.call'] = nil
+        hl['@function.method.call'] = { link = '@function.call' }
+        hl['@lsp.type.function'] = { link = '@function' }
+        hl['@lsp.type.method'] = { link = '@lsp.type.function' }
+        hl['@lsp.typemod.variable.callable'] = { link = '@lsp.type.function' }
       end,
     },
   },

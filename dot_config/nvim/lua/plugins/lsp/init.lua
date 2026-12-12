@@ -34,7 +34,7 @@ function M.config()
 
   local util = require('plugins.lsp.util')
   local status = require('plugins.lsp.status')
-  local clangd_ext = require('plugins.lsp.clangd_ext')
+  -- local clangd_ext = require('plugins.lsp.clangd_ext')
   local lua_ls_ext = require('plugins.lsp.lua_ls_ext')
   local lightbulb = require('plugins.lsp.lightbulb')
 
@@ -44,6 +44,8 @@ function M.config()
 
   status.setup()
 
+  ---@param client vim.lsp.Client
+  ---@param bufnr integer
   local function on_attach(client, bufnr)
     local au_group = api.nvim_create_augroup('lsp_aucmds:' .. bufnr, {})
 
@@ -112,7 +114,7 @@ function M.config()
     group = au_group,
     callback = function(ev)
       local bufnr = ev.buf
-      local client = lsp.get_client_by_id(ev.data.client_id)
+      local client = assert(lsp.get_client_by_id(ev.data.client_id))
       on_attach(client, bufnr)
     end,
   })
@@ -131,6 +133,17 @@ function M.config()
       if token.type == 'parameter' and not token.modifiers.declaration and not token.modifiers.definition then
         local name = '@lsp.typemod.parameter.reference.' .. vim.bo[ev.buf].filetype
         lsp.semantic_tokens.highlight_token(token, ev.buf, ev.data.client_id, name)
+      end
+
+      if token.modifiers.inactive then
+        local namespace = lsp.semantic_tokens.__STHighlighter.active[ev.buf].client_state[ev.data.client_id].namespace
+        api.nvim_buf_set_extmark(ev.buf, namespace, token.line, 0, {
+          line_hl_group = 'ClangdInactive',
+          end_row = token.end_line,
+          hl_eol = true,
+          strict = false,
+          priority = vim.hl.priorities.semantic_tokens,
+        })
       end
     end,
     desc = 'lsp.custom_semantic_token_highlights',
@@ -159,14 +172,21 @@ function M.config()
   })
 
   local servers = {
-    clangd = {
-      mason = false,
-      cmd = { 'clangd', '--header-insertion=never' },
-      handlers = clangd_ext.handlers,
-      capabilities = clangd_ext.capabilities,
+    -- clangd = {
+    --   mason = false,
+    --   cmd = { 'clangd', '--header-insertion=never' },
+    --   handlers = clangd_ext.handlers,
+    --   capabilities = clangd_ext.capabilities,
+    --   init_options = {
+    --     clangdFileStatus = true,
+    --     fallbackFlags = { '-std=c++23' },
+    --   },
+    -- },
+    clice = {
       init_options = {
-        clangdFileStatus = true,
-        fallbackFlags = { '-std=c++23' },
+        semantic_tokens = {
+          lexical = false,
+        },
       },
     },
     lua_ls = {

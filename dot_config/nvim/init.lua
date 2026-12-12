@@ -40,5 +40,10 @@ vim.api.nvim_create_autocmd('User', {
     if fn.filereadable(local_init) > 0 then
       vim.cmd('luafile ' .. local_init)
     end
+
+    local project_dir = vim.fs.root(0, '.project.lua')
+    if project_dir then
+      vim.cmd('luafile ' .. project_dir .. '/.project.lua')
+    end
   end,
 })

@@ -13,6 +13,7 @@ M.keys = {
 M.opts = {
   formatters_by_ft = {
     lua = { 'stylua' },
+    yaml = { lsp_format = 'never', }
   },
   default_format_opts = {
     lsp_format = 'fallback',

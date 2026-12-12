@@ -5,6 +5,28 @@ local M = {}
 
 M.pending_requests = vim.defaulttable()
 
+local ignored_methods = {
+  'semanticTokens',
+  'documentSymbol',
+  'inlayHint',
+  'diagnostic',
+  'foldingRange',
+  'codeLens',
+  'documentLink',
+  'documentColor',
+  'formatting',
+  '^workspace/',
+}
+
+local function should_track(method)
+  for _, pattern in ipairs(ignored_methods) do
+    if method:match(pattern) then
+      return false
+    end
+  end
+  return true
+end
+
 function M.track_request(request_event)
   local requests = M.pending_requests
 
@@ -14,7 +36,7 @@ function M.track_request(request_event)
   local request = request_event.data.request
 
   if request.type == 'pending' then
-    if not request.method:match('semanticTokens') and not request.method:match('documentSymbol') then
+    if should_track(request.method) then
       requests[bufnr][client_id][request_id] = request
     end
   elseif vim.tbl_get(requests, bufnr, client_id, request_id) then
@@ -37,10 +59,13 @@ function M.cancel_pending_requests(bufnr)
     local client = vim.lsp.get_client_by_id(client_id)
     if client then
       for id, _ in pairs(reqs) do
-        client:cancel_request(id)
+        if client.requests[id] then
+          client:cancel_request(id)
+        end
       end
     end
   end
+  requests[bufnr] = nil
 end
 
 function M.toggle_tokens(bufnr)

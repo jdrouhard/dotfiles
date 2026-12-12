@@ -112,7 +112,7 @@ M.opts.picker = {
       local actions = require('snacks.picker.actions')
       local items = picker:selected()
       if #items > 0 then
-        return actions.qflist(picker, item, action)
+        return actions.qflist(picker)
       else
         return actions.jump(picker, item, action)
       end

@@ -3,8 +3,8 @@ local M = {
   -- event = 'VeryLazy',
   keys = {
     { '<leader>b', '<cmd>BufferLinePick<cr>' },
-    { '<c-h>', '<cmd>BufferLineCyclePrev<cr>' },
-    { '<c-l>', '<cmd>BufferLineCycleNext<cr>' },
+    -- { '<c-h>', '<cmd>BufferLineCyclePrev<cr>' },
+    -- { '<c-l>', '<cmd>BufferLineCycleNext<cr>' },
   },
   dependencies = 'nvim-tree/nvim-web-devicons',
 }

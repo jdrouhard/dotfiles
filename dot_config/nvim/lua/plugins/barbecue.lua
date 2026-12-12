@@ -35,7 +35,7 @@ function M.config(_, opts)
     'BufWinEnter',
     'CursorHold',
     'InsertLeave',
-    'BufModifiedSet',
+    'OptionSet',
   }, {
     group = group,
     callback = function()

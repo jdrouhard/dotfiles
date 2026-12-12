@@ -3,6 +3,7 @@ local M = {
   event = { 'VeryLazy' },
   dependencies = {
     'nvim-tree/nvim-web-devicons',
+    'malewicz1337/oil-git.nvim',
   }
 }
 

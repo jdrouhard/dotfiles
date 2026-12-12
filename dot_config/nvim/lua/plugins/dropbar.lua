@@ -52,6 +52,12 @@ function M.config(_, opts)
           'WinEnter',
           'WinResized',
         },
+        buf = {
+          'OptionSet',
+          'FileChangedShellPost',
+          'TextChanged',
+          'ModeChanged',
+        },
       },
     },
   })
