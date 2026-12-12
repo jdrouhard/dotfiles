@@ -36,8 +36,11 @@ function M.config()
   local status = require('plugins.lsp.status')
   local clangd_ext = require('plugins.lsp.clangd_ext')
   local lua_ls_ext = require('plugins.lsp.lua_ls_ext')
+  local lightbulb = require('plugins.lsp.lightbulb')
 
   lsp.log.set_level('OFF')
+
+  lightbulb.enable()
 
   status.setup()
 
